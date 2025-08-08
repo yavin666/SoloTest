@@ -37,7 +37,7 @@ namespace MRMatchBlaster.Systems
         // 组件引用
         private Rigidbody rb;
         private Collider col;
-        private ShapeData shapeData;
+        private ShapeComponent shapeComponent;
         private AudioSource audioSource;
         
         // 状态变量
@@ -58,7 +58,7 @@ namespace MRMatchBlaster.Systems
             // 获取组件引用
             rb = GetComponent<Rigidbody>();
             col = GetComponent<Collider>();
-            shapeData = GetComponent<ShapeData>();
+            shapeComponent = GetComponent<ShapeComponent>();
             audioSource = GetComponent<AudioSource>();
             
             // 如果没有AudioSource，添加一个
@@ -81,10 +81,10 @@ namespace MRMatchBlaster.Systems
             // 初始化状态
             lastVelocity = rb.linearVelocity;
             
-            // 如果没有ShapeData，尝试添加一个
-            if (shapeData == null)
+            // 如果没有ShapeComponent，尝试添加一个
+            if (shapeComponent == null)
             {
-                shapeData = gameObject.AddComponent<ShapeData>();
+                shapeComponent = gameObject.AddComponent<ShapeComponent>();
             }
         }
         
@@ -378,7 +378,7 @@ namespace MRMatchBlaster.Systems
         /// </summary>
         public void TriggerMatchCheck()
         {
-            if (shapeData == null) return;
+            if (shapeComponent == null || shapeComponent.shapeData == null) return;
             
             lastMatchCheckTime = Time.time;
             hasTriggeredMatch = true;
@@ -499,7 +499,7 @@ namespace MRMatchBlaster.Systems
         /// </summary>
         public ShapeData GetShapeData()
         {
-            return shapeData;
+            return shapeComponent?.shapeData;
         }
         
         /// <summary>
@@ -507,7 +507,8 @@ namespace MRMatchBlaster.Systems
         /// </summary>
         public void SetShapeData(ShapeData data)
         {
-            shapeData = data;
+            if (shapeComponent != null)
+                shapeComponent.shapeData = data;
         }
         
         /// <summary>

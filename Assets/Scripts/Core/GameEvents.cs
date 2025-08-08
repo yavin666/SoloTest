@@ -22,7 +22,9 @@ namespace MRMatchBlaster.Core
         // 匹配和消除事件
         public static event Action<Vector3> OnShapeHit; // 传递碰撞位置
         public static event Action<int> OnShapesMatched; // 传递匹配数量
+        public static event Action<GameObject, Vector3> OnShapeMatched; // 传递匹配的物体和位置
         public static event Action<GameObject[]> OnShapesDestroyed; // 传递被销毁的物体数组
+        public static event Action<GameObject> OnShapeDestroyed; // 传递单个被销毁的物体
         
         // 发射事件
         public static event Action<Vector3, Vector3> OnProjectileFired; // 传递发射位置和方向
@@ -77,6 +79,16 @@ namespace MRMatchBlaster.Core
             OnShapesMatched?.Invoke(matchCount);
         }
         
+        public static void TriggerShapeMatched(GameObject shape, Vector3 position)
+        {
+            OnShapeMatched?.Invoke(shape, position);
+        }
+        
+        public static void TriggerShapeDestroyed(GameObject destroyedShape)
+        {
+            OnShapeDestroyed?.Invoke(destroyedShape);
+        }
+        
         public static void TriggerShapesDestroyed(GameObject[] destroyedShapes)
         {
             OnShapesDestroyed?.Invoke(destroyedShapes);
@@ -111,7 +123,9 @@ namespace MRMatchBlaster.Core
             OnScoreAdded = null;
             OnShapeHit = null;
             OnShapesMatched = null;
+            OnShapeMatched = null;
             OnShapesDestroyed = null;
+            OnShapeDestroyed = null;
             OnProjectileFired = null;
             OnProjectileHit = null;
             OnUIStateChanged = null;

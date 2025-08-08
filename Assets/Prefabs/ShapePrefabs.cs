@@ -1,5 +1,6 @@
 using UnityEngine;
 using MRMatchBlaster.Data;
+using MRMatchBlaster.Systems;
 
 namespace MRMatchBlaster.Prefabs
 {
@@ -93,10 +94,7 @@ namespace MRMatchBlaster.Prefabs
             {
                 case ColorID.Red: return Color.red;
                 case ColorID.Blue: return Color.blue;
-                case ColorID.Green: return Color.green;
                 case ColorID.Yellow: return Color.yellow;
-                case ColorID.Purple: return Color.magenta;
-                case ColorID.Orange: return new Color(1f, 0.5f, 0f);
                 default: return Color.white;
             }
         }
@@ -161,13 +159,8 @@ namespace MRMatchBlaster.Prefabs
                     collider = shapePrefab.AddComponent<SphereCollider>();
                     break;
                     
-                case ShapeType.Cylinder:
-                    meshFilter.mesh = CreateCylinderMesh();
-                    collider = shapePrefab.AddComponent<CapsuleCollider>();
-                    break;
-                    
-                case ShapeType.Pyramid:
-                    meshFilter.mesh = CreatePyramidMesh();
+                case ShapeType.Triangle:
+                    meshFilter.mesh = CreateTriangleMesh();
                     collider = shapePrefab.AddComponent<MeshCollider>();
                     ((MeshCollider)collider).convex = true;
                     break;
@@ -184,7 +177,7 @@ namespace MRMatchBlaster.Prefabs
             rigidbody.angularDamping = 0.1f;
             
             // 添加游戏组件
-            shapePrefab.AddComponent<MRMatchBlaster.Data.ShapeData>();
+            shapePrefab.AddComponent<MRMatchBlaster.Data.ShapeComponent>();
             shapePrefab.AddComponent<MRMatchBlaster.Systems.HitHandler>();
             
             // 设置标签和层级
@@ -308,7 +301,7 @@ namespace MRMatchBlaster.Prefabs
             collider.isTrigger = true;
             
             // 添加发射物脚本
-            projectile.AddComponent<MRMatchBlaster.Systems.ShootController.Projectile>();
+            projectile.AddComponent<MRMatchBlaster.Systems.Projectile>();
             
             // 设置标签
             projectile.tag = "Projectile";
@@ -327,6 +320,41 @@ namespace MRMatchBlaster.Prefabs
             material.SetFloat("_Metallic", 0.2f);
             material.SetFloat("_Smoothness", 0.6f);
             return material;
+        }
+        
+        /// <summary>
+        /// 创建三角形网格
+        /// </summary>
+        private static Mesh CreateTriangleMesh()
+        {
+            Mesh mesh = new Mesh();
+            mesh.name = "Triangle";
+            
+            // 三角形顶点
+            Vector3[] vertices = new Vector3[]
+            {
+                new Vector3(0, 0.5f, 0),    // 顶点
+                new Vector3(-0.5f, -0.5f, 0), // 左下
+                new Vector3(0.5f, -0.5f, 0)   // 右下
+            };
+            
+            // 三角形面
+            int[] triangles = new int[] { 0, 1, 2 };
+            
+            // UV坐标
+            Vector2[] uv = new Vector2[]
+            {
+                new Vector2(0.5f, 1),
+                new Vector2(0, 0),
+                new Vector2(1, 0)
+            };
+            
+            mesh.vertices = vertices;
+            mesh.triangles = triangles;
+            mesh.uv = uv;
+            mesh.RecalculateNormals();
+            
+            return mesh;
         }
         
         /// <summary>

@@ -400,9 +400,10 @@ namespace MRMatchBlaster.Systems
             HitHandler hitHandler = shape.GetComponent<HitHandler>();
             ShapeType shapeType = ShapeType.Cube; // 默认值
             
-            if (hitHandler != null && hitHandler.ShapeData != null)
+            ShapeComponent shapeComponent = shape.GetComponent<ShapeComponent>();
+            if (shapeComponent != null && shapeComponent.shapeData != null)
             {
-                shapeType = hitHandler.ShapeData.shapeType;
+                shapeType = shapeComponent.shapeData.shapeType;
             }
             
             // 返回对象池

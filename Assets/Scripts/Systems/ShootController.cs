@@ -322,7 +322,8 @@ namespace MRMatchBlaster.Systems
                 
                 // 配置LineRenderer
                 aimLineRenderer.material = new Material(Shader.Find("Sprites/Default"));
-                aimLineRenderer.color = Color.red;
+                aimLineRenderer.startColor = Color.red;
+                aimLineRenderer.endColor = Color.red;
                 aimLineRenderer.startWidth = 0.02f;
                 aimLineRenderer.endWidth = 0.02f;
                 aimLineRenderer.positionCount = 2;
